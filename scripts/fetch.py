@@ -82,10 +82,12 @@ class _Calendar(HTMLParser):
             self._in_h = False
 
 
-def parse_calendar(html):
+def parse_calendar(html, check_total=True):
     """The public contributions page -> {"heading": int, "days": [(iso date, count, level 0-4), ...]}.
     Counts come from each cell's tooltip ("No contributions on ...", "N contributions on ...").
-    The heading total must equal the sum of the cells, otherwise the markup changed: CalendarError."""
+    The heading total must equal the sum of the cells, otherwise the markup changed: CalendarError.
+    check_total=False skips that one check, for the last-year page, whose heading GitHub can count
+    differently from its own cells (#3811); fetch_contrib checks those cells against the year pages instead."""
     p = _Calendar()
     p.feed(html)
     m = re.search(r"([\d,]+)\s+contributions?", " ".join("".join(p.heading).split()))
@@ -103,7 +105,7 @@ def parse_calendar(html):
         if not t:
             raise CalendarError(f"unreadable tooltip for {d}: {tip!r}")
         days.append((d, 0 if t.group(1) == "No" else int(t.group(1).replace(",", "")), level))
-    if sum(c for _, c, _ in days) != heading:
+    if check_total and sum(c for _, c, _ in days) != heading:
         raise CalendarError(f"heading says {heading} but the cells add up to {sum(c for _, c, _ in days)}")
     return {"heading": heading, "days": days}
 
@@ -146,7 +148,10 @@ def fetch_contrib(net, user, created, today, cached_years):
     """Returns (contrib dict, years cache). Completed years are read once and kept in the cache."""
     base = f"https://github.com/users/{user}/contributions"
     try:
-        last = parse_calendar(net.get(base, "contrib-last-year.html"))
+        # #3811: since 29 Nov 2026 this page's heading ("12,029 contributions in the last year") has run
+        # ahead of its own cells (12,006, which GitHub's GraphQL API also gives), so its total is not
+        # checked against the heading; each cell is checked against the year pages below instead.
+        last = parse_calendar(net.get(base, "contrib-last-year.html"), check_total=False)
     except CalendarError:
         raise
     except SourceError as e:
@@ -163,6 +168,12 @@ def fetch_contrib(net, user, created, today, cached_years):
             all_days.update(years[str(y)]["days"])
     except SourceError as e:
         raise CalendarError(str(e))
+    # The year pages each passed the heading check, so they vouch for the markup: every last-year cell up
+    # to today must match them, or the build stops as before.
+    for d, c, _ in last["days"]:
+        if d <= today.isoformat() and d[:4] in years and years[d[:4]]["days"].get(d, 0) != c:
+            raise CalendarError(f"the last-year calendar says {c} on {d} but the {d[:4]} calendar says "
+                                f"{years[d[:4]]['days'].get(d, 0)}")
     for d, c, _ in last["days"]:
         if c:
             all_days[d] = c
@@ -174,7 +185,7 @@ def fetch_contrib(net, user, created, today, cached_years):
     cells = sorted(last["days"])
     grid = {"first": cells[0][0], "counts": [c for _, c, _ in cells], "levels": "".join(str(l) for _, _, l in cells)}
     contrib = {
-        "last_year": last["heading"],
+        "last_year": sum(c for _, c, _ in last["days"]),
         "this_year": sum(c for d, c in all_days.items() if d.startswith(str(today.year))),
         "all_time": sum(all_days.values()),
         "since_year": int(created[:4]),

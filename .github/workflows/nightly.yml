@@ -5,8 +5,9 @@ name: nightly profile refresh
 # GITHUB_TOKEN is only passed on to lift the REST rate limit.
 on:
   schedule:
-    # #3578: every 12 hours (02:17 and 14:17 UTC), off the top of the hour, as GitHub delays or drops busy-time runs
-    - cron: "17 2,14 * * *"
+    # #3811: once a day (owner, 2026-11-30), 14:17 UTC (18:17 Tbilisi), off the top of the hour, as GitHub
+    # delays or drops busy-time runs
+    - cron: "17 14 * * *"
   workflow_dispatch:
   push:
     paths:

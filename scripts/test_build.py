@@ -34,6 +34,20 @@ class FailingNet(fetch.Net):
         return super().get(url, name, binary)
 
 
+class TamperNet(fetch.Net):
+    """Offline fixtures, with one text swap in the last-year calendar page."""
+    def __init__(self, old, new):
+        super().__init__(offline=True)
+        self.old, self.new = old, new
+
+    def get(self, url, name, binary=False):
+        text = super().get(url, name, binary)
+        if name == "contrib-last-year.html":
+            assert self.old in text, f"{self.old!r} not in the fixture"
+            text = text.replace(self.old, self.new, 1)
+        return text
+
+
 class CalendarTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -120,6 +134,16 @@ class FallbackTests(unittest.TestCase):
         _, state, _ = fetch.collect(fetch.Net(offline=True), self.P, self.today)
         data, _, _ = fetch.collect(FailingNet(["contrib-2020", "contrib-2021", "contrib-2025"]), self.P, self.today, state)
         self.assertGreater(data["contrib"]["all_time"], data["contrib"]["last_year"])
+
+    def test_last_year_heading_ahead_of_its_cells_still_builds(self):
+        # #3811: GitHub's last-year heading ran 23 ahead of its own cells; the cells, which match the
+        # year pages, are the total.
+        data, _, _ = fetch.collect(TamperNet("11,513 contributions", "11,536 contributions"), self.P, self.today)
+        self.assertEqual(data["contrib"]["last_year"], 11513)
+
+    def test_last_year_cell_that_disagrees_with_its_year_page_stops(self):
+        with self.assertRaises(fetch.CalendarError):
+            fetch.collect(TamperNet("No contributions on", "5 contributions on"), self.P, self.today)
 
 
 def challenge_block(cid, status, title="Road to 10,000 on X", start="2026-11-20", days=42, target=True, counts=(), plat_start=2664):
@@ -602,7 +626,7 @@ class BuildTests(unittest.TestCase):
     def test_workflow_parses_and_does_what_the_plan_says(self):
         path = os.path.join(ROOT, ".github", "workflows", "nightly.yml")
         text = read(path)
-        for needle in ("cron: \"17 2 * * *\"", "workflow_dispatch", "contents: write", "actions/checkout@v4",
+        for needle in ("cron: \"17 14 * * *\"", "workflow_dispatch", "contents: write", "actions/checkout@v4",
                        "actions/setup-python@v5", "pip install -r scripts/requirements.txt", "python scripts/build.py",
                        "chore: nightly profile refresh", "git add assets README.md scripts/state.json"):
             self.assertIn(needle, text)
