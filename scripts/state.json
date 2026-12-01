@@ -1,16 +1,16 @@
 {
- "fetched": "2026-11-29",
+ "fetched": "2026-12-01",
  "good": {
-  "repos": "2026-11-29",
-  "videos": "2026-11-29",
-  "appstore": "2026-11-29",
-  "challenge": "2026-11-29"
+  "repos": "2026-12-01",
+  "videos": "2026-12-01",
+  "appstore": "2026-12-01",
+  "challenge": "2026-12-01"
  },
  "sources": {
   "repos": {
    "public_repos": 21,
    "stars": 24,
-   "downloads": 180,
+   "downloads": 188,
    "repos": {
     "AI-fun": {
      "stars": 2,
@@ -70,7 +70,7 @@
     },
     "FocusShell": {
      "stars": 8,
-     "downloads": 133,
+     "downloads": 141,
      "tag": "v2.1.0",
      "description": "One window for all your Claude Code projects. Free and open source. Demo: youtu.be/t_WVO-hzF2w",
      "language": "JavaScript"
@@ -197,8 +197,8 @@
     "pid": "x",
     "n": 10000
    },
-   "day": 9,
-   "count": 3680,
+   "day": 11,
+   "count": 3745,
    "count_is_start": false,
    "platform": {
     "name": "X",
