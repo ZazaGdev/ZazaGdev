@@ -1,16 +1,16 @@
 {
- "fetched": "2026-12-04",
+ "fetched": "2026-12-05",
  "good": {
-  "repos": "2026-12-04",
-  "videos": "2026-12-04",
-  "appstore": "2026-12-04",
-  "challenge": "2026-12-04"
+  "repos": "2026-12-05",
+  "videos": "2026-12-05",
+  "appstore": "2026-12-05",
+  "challenge": "2026-12-05"
  },
  "sources": {
   "repos": {
    "public_repos": 21,
    "stars": 24,
-   "downloads": 212,
+   "downloads": 223,
    "repos": {
     "AI-fun": {
      "stars": 2,
@@ -70,7 +70,7 @@
     },
     "FocusShell": {
      "stars": 8,
-     "downloads": 161,
+     "downloads": 171,
      "tag": "v2.1.0",
      "description": "One window for all your Claude Code projects. Free and open source. Demo: youtu.be/t_WVO-hzF2w",
      "language": "JavaScript"
@@ -140,7 +140,7 @@
     },
     "Showntask": {
      "stars": 0,
-     "downloads": 11,
+     "downloads": 12,
      "tag": "v0.1.2",
      "description": "Record your screen and talk. Your own AI agent turns it into tasks, with screenshots.",
      "language": "JavaScript"
