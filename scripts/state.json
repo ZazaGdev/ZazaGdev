@@ -1,16 +1,16 @@
 {
- "fetched": "2026-12-05",
+ "fetched": "2026-12-06",
  "good": {
-  "repos": "2026-12-05",
-  "videos": "2026-12-05",
-  "appstore": "2026-12-05",
-  "challenge": "2026-12-05"
+  "repos": "2026-12-06",
+  "videos": "2026-12-06",
+  "appstore": "2026-12-06",
+  "challenge": "2026-12-06"
  },
  "sources": {
   "repos": {
    "public_repos": 21,
    "stars": 24,
-   "downloads": 223,
+   "downloads": 242,
    "repos": {
     "AI-fun": {
      "stars": 2,
@@ -49,7 +49,7 @@
     },
     "editbay": {
      "stars": 3,
-     "downloads": 35,
+     "downloads": 42,
      "tag": "v2.1",
      "description": "A free, local video editor: multi-track timeline, layers, sound and captions",
      "language": "TypeScript"
@@ -70,7 +70,7 @@
     },
     "FocusShell": {
      "stars": 8,
-     "downloads": 171,
+     "downloads": 183,
      "tag": "v2.1.0",
      "description": "One window for all your Claude Code projects. Free and open source. Demo: youtu.be/t_WVO-hzF2w",
      "language": "JavaScript"
