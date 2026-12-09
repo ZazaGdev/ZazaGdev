@@ -1,17 +1,24 @@
 {
- "fetched": "2026-12-08",
+ "fetched": "2026-12-09",
  "good": {
-  "repos": "2026-12-08",
-  "videos": "2026-12-08",
-  "appstore": "2026-12-08",
-  "challenge": "2026-12-08"
+  "repos": "2026-12-09",
+  "videos": "2026-12-09",
+  "appstore": "2026-12-09",
+  "challenge": "2026-12-09"
  },
  "sources": {
   "repos": {
-   "public_repos": 21,
+   "public_repos": 22,
    "stars": 24,
-   "downloads": 246,
+   "downloads": 253,
    "repos": {
+    "3d-lab": {
+     "stars": 0,
+     "downloads": 0,
+     "tag": null,
+     "description": "Small 3D experiments on the web, built in code with three.js",
+     "language": "JavaScript"
+    },
     "AI-fun": {
      "stars": 2,
      "downloads": 0,
@@ -70,7 +77,7 @@
     },
     "FocusShell": {
      "stars": 8,
-     "downloads": 186,
+     "downloads": 193,
      "tag": "v2.1.0",
      "description": "One window for all your Claude Code projects. Free and open source. Demo: youtu.be/t_WVO-hzF2w",
      "language": "JavaScript"
