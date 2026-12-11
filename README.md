@@ -7,19 +7,19 @@
 <a href="https://zazag.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" height="44" alt="zazag.dev"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/github-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/github-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" width="100%" alt="On GitHub: 13,852 contributions in the last year, a 74-day current streak, since 28 Sep, longest streak 74 days, 15,069 contributions since 2020, 22 public repos, 25 stars earned, 257 downloads of my releases."></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/github-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/github-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" width="100%" alt="On GitHub: 13,942 contributions in the last year, a 75-day current streak, since 28 Sep, longest streak 75 days, 15,159 contributions since 2020, 22 public repos, 25 stars earned, 260 downloads of my releases."></picture>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/graph-6m-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/graph-6m-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/graph-6m-dark.svg"><img src="assets/graph-6m-light.svg" width="100%" alt="12,291 contributions in the last 6 months"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/graph-6m-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/graph-6m-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/graph-6m-dark.svg"><img src="assets/graph-6m-light.svg" width="100%" alt="12,381 contributions in the last 6 months"></picture>
 
-<details><summary>Last 12 months: 13,852 contributions</summary>
+<details><summary>Last 12 months: 13,942 contributions</summary>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/graph-12m-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/graph-12m-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/graph-12m-dark.svg"><img src="assets/graph-12m-light.svg" width="100%" alt="13,852 contributions in the last 12 months"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/graph-12m-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/graph-12m-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/graph-12m-dark.svg"><img src="assets/graph-12m-light.svg" width="100%" alt="13,942 contributions in the last 12 months"></picture>
 
 </details>
 
-<details><summary>2026: 13,791 contributions</summary>
+<details><summary>2026: 13,881 contributions</summary>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/graph-2026-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/graph-2026-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/graph-2026-dark.svg"><img src="assets/graph-2026-light.svg" width="100%" alt="13,791 contributions in 2026"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/graph-2026-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/graph-2026-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/graph-2026-dark.svg"><img src="assets/graph-2026-light.svg" width="100%" alt="13,881 contributions in 2026"></picture>
 
 </details>
 
@@ -59,14 +59,14 @@
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/line-30d-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/line-30d-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/line-30d-dark.svg"><img src="assets/line-30d-light.svg" width="100%" alt="3,503 contributions in the last 30 days"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/line-30d-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/line-30d-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/line-30d-dark.svg"><img src="assets/line-30d-light.svg" width="100%" alt="3,540 contributions in the last 30 days"></picture>
 
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/whoami-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/whoami-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg"><img src="assets/whoami-light.svg" width="100%" alt="whoami: zaza, solo developer, Tbilisi, Georgia. I build apps, iPhone games and AI agent tools, and film it for YouTube. Now: Road to 10,000 followers on X, 4,067 after day 20 of 42. Programmer Simulator is in the works. FocusShell v2.1.0: many Claude Code agents, one window."></picture>
 
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/label-ship-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/label-ship-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/label-ship-dark.svg"><img src="assets/label-ship-light.svg" width="100%" alt="What I ship"></picture>
 
 <p align="center">
-<a href="https://github.com/ZazaGdev/FocusShell"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-focusshell-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-focusshell-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-focusshell-dark.svg"><img src="assets/app-focusshell-light.svg" width="49%" alt="FocusShell: One window for all your Claude Code projects. Open source, v2.1.0, 197 downloads, 8 stars."></picture></a>
+<a href="https://github.com/ZazaGdev/FocusShell"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-focusshell-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-focusshell-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-focusshell-dark.svg"><img src="assets/app-focusshell-light.svg" width="49%" alt="FocusShell: One window for all your Claude Code projects. Open source, v2.1.0, 198 downloads, 8 stars."></picture></a>
 <a href="https://github.com/ZazaGdev/editbay"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-editbay-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-editbay-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-editbay-dark.svg"><img src="assets/app-editbay-light.svg" width="49%" alt="Editbay: A free, local video editor. Every ZazaG Dev video is cut in it. Open source, v2.1, 43 downloads, Win + Mac."></picture></a>
 <a href="https://zazag.dev/apps/programmer-simulator/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-programmer-simulator-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-programmer-simulator-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-programmer-simulator-dark.svg"><img src="assets/app-programmer-simulator-light.svg" width="49%" alt="Programmer Simulator: An iPhone game about vibe coding your way out of the family garage. In the works, iPhone game, Unity."></picture></a>
 <a href="https://zazag.dev/apps/martva/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-martva-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-martva-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-martva-dark.svg"><img src="assets/app-martva-light.svg" width="49%" alt="Martva: Georgian driving theory test: 1,572 questions, 5 languages, offline. Google play + app store, 650+ downloads, 5.0 from 5 ratings."></picture></a>
