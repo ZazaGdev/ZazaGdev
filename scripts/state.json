@@ -2,7 +2,7 @@
  "fetched": "2026-12-16",
  "good": {
   "repos": "2026-12-16",
-  "videos": "2026-12-15",
+  "videos": "2026-12-16",
   "appstore": "2026-12-16",
   "challenge": "2026-12-16"
  },
@@ -10,7 +10,7 @@
   "repos": {
    "public_repos": 22,
    "stars": 25,
-   "downloads": 270,
+   "downloads": 272,
    "repos": {
     "3d-lab": {
      "stars": 0,
@@ -77,7 +77,7 @@
     },
     "FocusShell": {
      "stars": 8,
-     "downloads": 205,
+     "downloads": 207,
      "tag": "v2.1.0",
      "description": "One window for all your Claude Code projects. Free and open source. Demo: youtu.be/t_WVO-hzF2w",
      "language": "JavaScript"
