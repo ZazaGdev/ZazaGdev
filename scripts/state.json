@@ -1,16 +1,16 @@
 {
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "good": {
-  "repos": "2026-12-19",
-  "videos": "2026-12-19",
-  "appstore": "2026-12-19",
-  "challenge": "2026-12-19"
+  "repos": "2026-12-20",
+  "videos": "2026-12-20",
+  "appstore": "2026-12-20",
+  "challenge": "2026-12-20"
  },
  "sources": {
   "repos": {
    "public_repos": 22,
-   "stars": 25,
-   "downloads": 277,
+   "stars": 26,
+   "downloads": 278,
    "repos": {
     "3d-lab": {
      "stars": 0,
@@ -20,7 +20,7 @@
      "language": "JavaScript"
     },
     "AI-fun": {
-     "stars": 3,
+     "stars": 4,
      "downloads": 0,
      "tag": null,
      "description": "Small, free tools for Claude Code users: an API cost card (api-bill) and a 3D map of your whole setup (setup-map). Each comes as an installable skill and a paste-in prompt, runs locally with Python's standard library, and keeps your data on your machine.",
@@ -49,7 +49,7 @@
     },
     "Doodlebay": {
      "stars": 2,
-     "downloads": 7,
+     "downloads": 8,
      "tag": "v0.4.1",
      "description": "Doodlebay: a free, minimal desktop drawing app built on the open-source Excalidraw editor, with a folder sidebar",
      "language": "JavaScript"
