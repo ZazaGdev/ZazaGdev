@@ -1,16 +1,16 @@
 {
- "fetched": "2026-12-23",
+ "fetched": "2026-12-24",
  "good": {
-  "repos": "2026-12-23",
-  "videos": "2026-12-23",
-  "appstore": "2026-12-23",
-  "challenge": "2026-12-23"
+  "repos": "2026-12-24",
+  "videos": "2026-12-24",
+  "appstore": "2026-12-24",
+  "challenge": "2026-12-24"
  },
  "sources": {
   "repos": {
-   "public_repos": 22,
-   "stars": 26,
-   "downloads": 278,
+   "public_repos": 23,
+   "stars": 27,
+   "downloads": 280,
    "repos": {
     "3d-lab": {
      "stars": 0,
@@ -77,7 +77,7 @@
     },
     "FocusShell": {
      "stars": 8,
-     "downloads": 212,
+     "downloads": 214,
      "tag": "v2.1.0",
      "description": "One window for all your Claude Code projects. Free and open source. Demo: youtu.be/t_WVO-hzF2w",
      "language": "JavaScript"
@@ -130,6 +130,13 @@
      "tag": null,
      "description": "Movie Collection site built during Vue.js / Firebase practice 🎦",
      "language": "Vue"
+    },
+    "night-rally": {
+     "stars": 1,
+     "downloads": 0,
+     "tag": null,
+     "description": "A night rally game for the browser, with every model and texture made in code with three.js",
+     "language": "JavaScript"
     },
     "reaction-timer": {
      "stars": 0,
@@ -204,8 +211,8 @@
     "pid": "x",
     "n": 10000
    },
-   "day": 33,
-   "count": 4351,
+   "day": 34,
+   "count": 4361,
    "count_is_start": false,
    "platform": {
     "name": "X",
