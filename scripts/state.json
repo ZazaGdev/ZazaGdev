@@ -1,15 +1,15 @@
 {
- "fetched": "2026-12-24",
+ "fetched": "2026-12-25",
  "good": {
-  "repos": "2026-12-24",
-  "videos": "2026-12-24",
-  "appstore": "2026-12-24",
-  "challenge": "2026-12-24"
+  "repos": "2026-12-25",
+  "videos": "2026-12-25",
+  "appstore": "2026-12-25",
+  "challenge": "2026-12-25"
  },
  "sources": {
   "repos": {
    "public_repos": 23,
-   "stars": 27,
+   "stars": 28,
    "downloads": 280,
    "repos": {
     "3d-lab": {
@@ -132,7 +132,7 @@
      "language": "Vue"
     },
     "night-rally": {
-     "stars": 1,
+     "stars": 2,
      "downloads": 0,
      "tag": null,
      "description": "A night rally game for the browser, with every model and texture made in code with three.js",
