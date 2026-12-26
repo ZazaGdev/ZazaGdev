@@ -1,10 +1,10 @@
 {
- "fetched": "2026-12-25",
+ "fetched": "2026-12-26",
  "good": {
-  "repos": "2026-12-25",
-  "videos": "2026-12-25",
-  "appstore": "2026-12-25",
-  "challenge": "2026-12-25"
+  "repos": "2026-12-26",
+  "videos": "2026-12-26",
+  "appstore": "2026-12-26",
+  "challenge": "2026-12-26"
  },
  "sources": {
   "repos": {
@@ -202,24 +202,18 @@
    "martva_count": 5
   },
   "challenge": {
-   "id": "x",
-   "title": "Road to 10,000 on X",
-   "status": "active",
-   "start": "2026-11-20",
-   "days": 42,
-   "target": {
-    "pid": "x",
-    "n": 10000
-   },
-   "day": 34,
-   "count": 4361,
+   "id": "30-days",
+   "title": "30 days of building in public",
+   "status": "completed",
+   "start": "2026-10-12",
+   "days": 30,
+   "target": null,
+   "day": 30,
+   "count": null,
    "count_is_start": false,
-   "platform": {
-    "name": "X",
-    "label": "followers"
-   },
-   "end": "2026-12-31",
-   "state": "active"
+   "platform": null,
+   "end": "2026-11-10",
+   "state": "finished"
   }
  },
  "years": {
