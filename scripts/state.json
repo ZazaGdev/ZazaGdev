@@ -1,16 +1,16 @@
 {
- "fetched": "2026-12-26",
+ "fetched": "2026-12-27",
  "good": {
-  "repos": "2026-12-26",
-  "videos": "2026-12-26",
-  "appstore": "2026-12-26",
-  "challenge": "2026-12-26"
+  "repos": "2026-12-27",
+  "videos": "2026-12-27",
+  "appstore": "2026-12-27",
+  "challenge": "2026-12-27"
  },
  "sources": {
   "repos": {
    "public_repos": 23,
    "stars": 28,
-   "downloads": 280,
+   "downloads": 281,
    "repos": {
     "3d-lab": {
      "stars": 0,
@@ -24,7 +24,7 @@
      "downloads": 0,
      "tag": null,
      "description": "Small, free tools for Claude Code users: an API cost card (api-bill) and a 3D map of your whole setup (setup-map). Each comes as an installable skill and a paste-in prompt, runs locally with Python's standard library, and keeps your data on your machine.",
-     "language": "Python"
+     "language": "JavaScript"
     },
     "AMWC-newsletter": {
      "stars": 0,
@@ -154,7 +154,7 @@
     },
     "Showntask": {
      "stars": 0,
-     "downloads": 12,
+     "downloads": 13,
      "tag": "v0.1.2",
      "description": "Record your screen and talk. Your own AI agent turns it into tasks, with screenshots.",
      "language": "JavaScript"
