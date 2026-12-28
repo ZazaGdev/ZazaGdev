@@ -414,7 +414,8 @@ class BuildTests(unittest.TestCase):
         self.assertGreaterEqual(len(pictures), 14)
         for p in pictures:
             self.assertIn('<source media="(prefers-color-scheme: dark)"', p)
-            self.assertRegex(p, r'<img src="assets/[^"]+-light\.svg"[^>]* alt="[^"]+"')
+            alt = '""' if "-phone-light.svg" in p else '"[^"]+"'      # a pair is read out once, not twice
+            self.assertRegex(p, r'<img src="assets/[^"]+-light\.svg"[^>]* alt=' + alt)
 
     def test_readme_images_all_exist(self):
         text = self.res["files"]["README.md"]
@@ -568,22 +569,47 @@ class BuildTests(unittest.TestCase):
                        f"{r['stars']} stars earned", f"{x['count']:,}"):
             self.assertIn(needle, text)
 
-    def test_every_picture_has_phone_sources_in_the_right_order(self):
+    def test_phone_or_wide_does_not_depend_on_the_visitors_theme(self):
+        """#5648: what GitHub's themed-picture script does to the sources, then the browser's own pick."""
+        text = self.res["files"]["README.md"]
+        pairs = re.findall(r"(<picture>(?:(?!</picture>).)*</picture>)(<picture>.*?</picture>)", text)
+        self.assertGreaterEqual(len(pairs), 20)
+
+        def shown(pic, mode, system, phone):
+            for media, src in re.findall(r'<source media="([^"]+)" srcset="([^"]+)"', pic):
+                colour = re.search(r"prefers-color-scheme: (light|dark)", media)
+                if colour and mode != "sync":
+                    hit = colour.group(1) == mode
+                else:
+                    hit = all({"(max-width: 600px)": phone, "not all and (max-width: 600px)": not phone,
+                               "(prefers-color-scheme: dark)": system == "dark"}[m]
+                              for m in ([media] if media.startswith("not all") else media.split(" and ")))
+                if hit:
+                    return src
+            return re.search(r'<img src="([^"]+)"', pic).group(1)
+
+        for pair in pairs:
+            name = re.search(r'<img src="assets/(.+)-light\.svg"', pair[0]).group(1)
+            for mode in ("sync", "light", "dark"):
+                for system in ("light", "dark"):
+                    theme = system if mode == "sync" else mode
+                    for phone_wide in (False, True):
+                        got = [s for s in (shown(p, mode, system, phone_wide) for p in pair) if s != "assets/blank.svg"]
+                        want = f"assets/{name}{'-phone' if phone_wide else ''}-{theme}.svg"
+                        self.assertEqual(got, [want], f"theme {mode}, system {system}, phone {phone_wide}: "
+                                         "keep width and prefers-color-scheme in separate media (see readme.py)")
+
+    def test_every_picture_has_a_phone_twin(self):
         text = self.res["files"]["README.md"]
         data = self.res["data"]
         names = (["hero", "github", "whoami", "label-ship", "label-videos"] + [f"app-{a['id']}" for a in self.P["apps"]]
                  + [f"video-{v['id']}" for v in data["videos"]["videos"]])
         for name in names:
-            m = re.search(r"<picture>((?:(?!</picture>).)*assets/%s-light\.svg.*?)</picture>" % re.escape(name), text)
-            self.assertIsNotNone(m, name)
-            media = re.findall(r'<source media="([^"]+)" srcset="([^"]+)"', m.group(1))
-            self.assertEqual(media, [
-                ("(prefers-color-scheme: dark) and (max-width: 600px)", f"assets/{name}-phone-dark.svg"),
-                ("(max-width: 600px)", f"assets/{name}-phone-light.svg"),
-                ("(prefers-color-scheme: dark)", f"assets/{name}-dark.svg")])
+            self.assertRegex(text, r'assets/%s-light\.svg"[^>]*></picture><picture>(?:(?!</picture>).)*assets/%s-phone-light\.svg"'
+                             % (re.escape(name), re.escape(name)))
         # the image widths stay, so each app card and video tile keeps its own link
-        self.assertEqual(len(re.findall(r'width="49%"', text)), 4)
-        self.assertEqual(len(re.findall(r'width="32%"', text)), 3)
+        self.assertEqual(len(re.findall(r'width="49%"', text)), 2 * 4)      # wide and phone
+        self.assertEqual(len(re.findall(r'width="32%"', text)), 2 * 3)
         for t in ("light", "dark"):
             for name in ("hero", "github", "whoami", "label-ship", "label-videos"):
                 self.assertIn('width="440"', self.res["files"][f"assets/{name}-phone-{t}.svg"], name)

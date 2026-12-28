@@ -96,6 +96,7 @@ def run(offline=False, record=False, out_root=ROOT, state_path=None, today=None,
             warnings.append(f"{name}: text runs past the edge: {s.overflow}")
         if len(files[f"assets/{name}"]) > KB_LIMIT * 1024:
             warnings.append(f"{name}: {len(files[f'assets/{name}']) // 1024} KB is over {KB_LIMIT} KB")
+    files[readme.BLANK] = readme.BLANK_SVG
     files["README.md"] = readme.render(data, P)
     # only now touch the disk
     assets_dir = os.path.join(out_root, "assets")

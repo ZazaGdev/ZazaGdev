@@ -1,7 +1,10 @@
 # README.md from a template, so the numbers in every image's alt text stay current.
-# Every image is a <picture> with a dark <source>. Pictures in PHONE also get phone sources.
-# Source order matters: the browser takes the first one whose media matches, so dark+phone comes
-# first, then phone, then dark, then the light desktop <img>.
+# Every image is a <picture> with a dark <source>. One with a phone variant is two of them, wide and
+# phone, and the one for the other width shows an empty 0 by 0 image.
+# Never put a width in the same media as prefers-color-scheme (#5648): for a visitor with a fixed theme
+# GitHub's themed-picture script replaces that whole media with "always" or "not all", so the width is
+# lost and a wide screen gets the phone picture. It leaves a media without a colour alone. GitHub also
+# strips `sizes` and extra srcset candidates, so one <picture> cannot carry both choices.
 from datetime import date
 from html import escape
 
@@ -17,15 +20,25 @@ def line_title(data, today):
     return title_of(total_of(last_days(data, today)), "in the last 30 days")
 
 
-def picture(name, width, alt, phone=False):
+ON_PHONE = "(max-width: 600px)"
+ON_WIDE = "not all and (max-width: 600px)"      # not (min-width: 601px), because a zoomed 600.5 px would show both
+BLANK = "assets/blank.svg"
+BLANK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1" viewBox="0 0 1000 1"></svg>\n'
+
+
+def one_picture(name, width, alt, hide_on=None):
     a = f"assets/{name}"
-    srcs = []
-    if phone:
-        srcs.append(f'<source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="{a}-phone-dark.svg">')
-        srcs.append(f'<source media="(max-width: 600px)" srcset="{a}-phone-light.svg">')
-    srcs.append(f'<source media="(prefers-color-scheme: dark)" srcset="{a}-dark.svg">')
+    hide = f'<source media="{hide_on}" srcset="{BLANK}" width="0" height="0">' if hide_on else ""
     attr = f'height="{width[1:]}"' if width.startswith("h") else f'width="{width}"'
-    return f'<picture>{"".join(srcs)}<img src="{a}-light.svg" {attr} alt="{escape(alt, quote=True)}"></picture>'
+    return (f'<picture>{hide}<source media="(prefers-color-scheme: dark)" srcset="{a}-dark.svg">'
+            f'<img src="{a}-light.svg" {attr} alt="{escape(alt, quote=True)}"></picture>')
+
+
+def picture(name, width, alt, phone=False):
+    if not phone:
+        return one_picture(name, width, alt)
+    # no space between the two: it would take room in the rows of app cards and video tiles
+    return one_picture(name, width, alt, ON_PHONE) + one_picture(f"{name}-phone", width, "", ON_WIDE)
 
 
 def link(url, inner):
