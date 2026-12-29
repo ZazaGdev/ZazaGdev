@@ -1,16 +1,16 @@
 {
- "fetched": "2026-12-28",
+ "fetched": "2026-12-29",
  "good": {
-  "repos": "2026-12-28",
-  "videos": "2026-12-28",
-  "appstore": "2026-12-28",
-  "challenge": "2026-12-28"
+  "repos": "2026-12-29",
+  "videos": "2026-12-29",
+  "appstore": "2026-12-29",
+  "challenge": "2026-12-29"
  },
  "sources": {
   "repos": {
    "public_repos": 23,
    "stars": 28,
-   "downloads": 282,
+   "downloads": 284,
    "repos": {
     "3d-lab": {
      "stars": 0,
@@ -49,7 +49,7 @@
     },
     "Doodlebay": {
      "stars": 2,
-     "downloads": 8,
+     "downloads": 10,
      "tag": "v0.4.1",
      "description": "Doodlebay: a free, minimal desktop drawing app built on the open-source Excalidraw editor, with a folder sidebar",
      "language": "JavaScript"
